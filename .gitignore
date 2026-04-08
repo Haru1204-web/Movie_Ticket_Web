@@ -1,0 +1,13 @@
+# Chặn toàn bộ thư mục cấu hình của IntelliJ
+.idea/
+*.iml
+
+# Chặn các file rác hệ thống và file tạm
+target/
+*.lnk
+.DS_Store
+
+
+/shelf/
+/workspace.xml
+/dataSources/
