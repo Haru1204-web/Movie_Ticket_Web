@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <script>
+        (function () {
+            const theme = localStorage.getItem('bhtnex_theme') === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ve cua toi</title>
+    <link rel="stylesheet" href="/css/app-theme.css">
+</head>
+<body>
+<div class="account-shell section-stack">
+    <section class="surface-panel" data-reveal style="padding:28px;">
+        <div class="page-header">
+            <div>
+                <span class="eyebrow">Ticket archive</span>
+                <h1 class="section-title">Ve cua toi</h1>
+                <p class="section-text">Tat ca ve va ma QR duoc trinh bay lai theo dang archive de nhin ro tinh trang va suat chieu.</p>
+            </div>
+            <div class="inline-actions">
+                <a class="btn"
+                   th:if="${isAdmin}"
+                   th:href="@{/admin/dashboard}">Dashboard admin</a>
+                <a class="btn ghost" th:href="@{/movies}">Quay lai movies</a>
+            </div>
+        </div>
+        <div class="metric-grid" style="margin-bottom:20px;">
+            <article class="metric-card"><h3>Tong so ve</h3><div class="metric-value" th:text="${tickets != null ? tickets.size() : 0}">0</div></article>
+            <article class="metric-card"><h3>Tai khoan</h3><div class="metric-value" th:text="${username != null ? username : 'User'}">User</div></article>
+        </div>
+        <div th:if="${#lists.isEmpty(tickets)}" class="empty-state">Ban chua co ve nao.</div>
+        <div th:if="${not #lists.isEmpty(tickets)}" class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ma ve</th>
+                    <th>Trang thai</th>
+                    <th>Phim</th>
+                    <th>Ghe</th>
+                    <th>Suat chieu</th>
+                    <th>QR</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="ticket : ${tickets}">
+                    <td th:text="${ticket.id}">1</td>
+                    <td th:text="${ticket.ticketCode != null && !#strings.isEmpty(ticket.ticketCode) ? ticket.ticketCode : 'Chua co ma ve'}">TICKET</td>
+                    <td><span class="status-chip" th:text="${ticket.status != null ? ticket.status : 'PENDING'}">BOOKED</span></td>
+                    <td th:text="${ticket.showtime != null && ticket.showtime.movie != null ? ticket.showtime.movie.title : 'Chua gan suat chieu'}">N/A</td>
+                    <td th:text="${ticket.seatNumber != null ? ticket.seatNumber : 'N/A'}">A1</td>
+                    <td th:text="${ticket.showtime != null && ticket.showtime.startTime != null ? #temporals.format(ticket.showtime.startTime, 'dd/MM/yyyy HH:mm') : 'Dang cap nhat'}">N/A</td>
+                    <td>
+                        <img style="width:84px;height:84px;border-radius:14px;object-fit:cover;background:#fff;" th:if="${ticket.qrCode != null and !#strings.isEmpty(ticket.qrCode)}" th:src="${ticket.qrCode}" alt="QR">
+                        <span class="muted" th:if="${ticket.qrCode == null or #strings.isEmpty(ticket.qrCode)}">Chua co QR</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>
